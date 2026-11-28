@@ -47,7 +47,9 @@ The documents are licensed under CC BY 4.0, see [LICENSE](LICENSE).
 [GOVERNANCE.md](GOVERNANCE.md) says how DOTS is developed and what may
 be called DOTS.
 
+<a href="logo/README.md">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./logo/dots-pixels-dark.png">
   <img alt="Logo" src="./logo/dots-pixels-light.png">
 </picture>
+</a>
