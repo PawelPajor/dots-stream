@@ -1,6 +1,6 @@
 # DOTS binary format
 
-Version 0.1.1.
+Version 0.2.0.
 
 ## 1. Introduction
 
@@ -52,6 +52,7 @@ it touches. The `update` numbers of the two documents are independent.
 - **Bit `n` of `flags`**: bit `n` of the value of `flags` as defined by
   INT-1, bit 0 being the least significant. **`contains-text`**: bit 0
   of `flags`.
+- **`MAX_VALUE`**: the largest value this document allows, `2^64 - 1`.
 
 ## 3. Stream
 
@@ -83,7 +84,7 @@ leb128 = %x00-7F / 1*%x80-FF %x01-7F
 value = b0[6:0] | (b1[6:0] << 7) | (b2[6:0] << 14) | ...
 ```
 
-- **INT-2** The value of a `leb128` shall be at most `2^64 - 1`.
+- **INT-2** The value of a `leb128` shall be at most `MAX_VALUE`.
 
 ### 4.2. Token
 
@@ -124,11 +125,12 @@ frame-rate   = leb128
 ```
 
 - **HDR-1** The `major` and `minor` fields of `dots-version` shall be
-  `0` and `1`.
+  `0` and `2`.
 - **HDR-2** A reader shall decode a stream independently of the `update`
   field of `dots-version`, and shall not reject a well-formed stream
   because of it.
 - **HDR-3** In `dimensions`, `x` and `y` shall each be at least 1.
+- **HDR-6** In `dimensions`, `x * y` shall be at most `MAX_VALUE`.
 
 ### 5.1. Flags
 
@@ -184,7 +186,7 @@ Table 1: codes.
 | `OUTSIDE_GRID`        | 4     | a position, or decoded content, falls outside the grid       |
 | `TRUNCATED`           | 5     | the stream ends before `end-of-stream`                       |
 | `MALFORMED`           | 6     | an octet that does not match the grammar                     |
-| `OVERFLOW`            | 7     | a `leb128` whose value is above `2^64 - 1`                   |
+| `TOO_LARGE`           | 7     | a value, read or computed, is above `MAX_VALUE`              |
 | `INVALID_TEXT`        | 8     | `data` in the text layer that is not well-formed UTF-8       |
 
 Table 2: the code and offset of each stream requirement of this
@@ -194,9 +196,10 @@ document.
 |---------------------------------------------------|-----------------------|------------------------------------------------------------|
 | STR-1, the stream ends before it matches `stream` | `TRUNCATED`           | the end of the stream                                      |
 | STR-1, otherwise                                  | `MALFORMED`           | the first octet with which no match of `stream` continues  |
-| INT-2                                             | `OVERFLOW`            | the `leb128`                                               |
+| INT-2                                             | `TOO_LARGE`           | the `leb128`                                               |
 | HDR-1                                             | `UNSUPPORTED_VERSION` | `major`, or `minor` if `major` is 0                        |
 | HDR-3                                             | `INVALID_VALUE`       | `x`, or `y` if `x` is at least 1                           |
+| HDR-6                                             | `TOO_LARGE`           | `y`                                                        |
 | HDR-4                                             | `INVALID_VALUE`       | `flags`                                                    |
 | HDR-5                                             | `UNEXPECTED_TEXT`     | the run                                                    |
 | RUN-1                                             | `TRUNCATED`           | the end of the stream                                      |
@@ -227,7 +230,7 @@ adding one is a change to this document.
 
 ### 9.2. Informative references
 
-- [DOTS-CONTENT] DOTS content and composition, version 0.1.
+- [DOTS-CONTENT] DOTS content and composition, version 0.2.
 
 [DOTS-CONTENT]: dots-content.md
 [RFC5234]: https://www.rfc-editor.org/info/rfc5234/

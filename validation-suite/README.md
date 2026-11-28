@@ -2,8 +2,8 @@
 
 Cases, each a small stream illustrating a specific point of the
 specification ([dots-binary.md](../dots-binary.md),
-[dots-content.md](../dots-content.md)), version 0.1.x, that is, any
-`update` of 0.1. The list aims to be as short as possible while
+[dots-content.md](../dots-content.md)), version 0.2.x, that is, any
+`update` of 0.2. The list aims to be as short as possible while
 covering every requirement on a stream.
 
 ## Cases
@@ -44,7 +44,7 @@ Each case is a set of files sharing its name:
 requirements = ["RUN-1", "DEC-1", "PIX-1"]
 
 [header]
-dots-version = "0.1.0"
+dots-version = "0.2.0"
 contains-text = false
 columns = 16
 rows = 4

@@ -1,6 +1,6 @@
 # DOTS content and composition
 
-Version 0.1.1.
+Version 0.2.0.
 
 ## 1. Introduction
 
@@ -159,7 +159,7 @@ document, as ERR-3 of [DOTS-BINARY] refers to them.
 
 ### 9.1. Normative references
 
-- [DOTS-BINARY] DOTS binary format, version 0.1.
+- [DOTS-BINARY] DOTS binary format, version 0.2.
 - [RFC3629] Yergeau, F., UTF-8, a transformation format of ISO 10646,
   STD 63, RFC 3629, November 2003.
 - [UNICODE] The Unicode Consortium, The Unicode Standard.
