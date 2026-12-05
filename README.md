@@ -49,7 +49,7 @@ be called DOTS.
 
 <a href="logo/README.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./logo/dots-pixels-dark.png">
-  <img alt="Logo" src="./logo/dots-pixels-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./logo/dots-logo-dark.svg">
+  <img alt="Logo" src="./logo/dots-logo-light.svg">
 </picture>
 </a>
