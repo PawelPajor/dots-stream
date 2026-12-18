@@ -187,16 +187,23 @@ document.
 | RUN-1                                             | `TRUNCATED`           | the end of the stream                                      |
 | RUN-2                                             | `OUTSIDE_GRID`        | `x`, or `y` if `x < columns`                               |
 
+Requirements belong to one of two levels. The encoding level is INT-2:
+LEB128. Every other stream requirement belongs to the format level.
+
 - **ERR-1** A reader shall return `OK` for a well-formed stream.
 - **ERR-2** For any other stream, a reader shall return exactly one
-  error: the code and offset of the first violated requirement, the
-  one with the smallest offset.
+  error: the code and offset of the first violated requirement. That is
+  the one with the smallest offset or, among those with the same
+  offset, one of the encoding level.
 - **ERR-3** The code and offset of a violated requirement shall be the
   ones Table 2 gives, or [DOTS-CONTENT] gives for its own requirements.
 - **ERR-4** A reader shall report a failure that is not the violation
   of a stream requirement, such as a grid too large for its memory, an
   I/O failure or misuse of its interface, apart from the codes of
   Table 1.
+- **ERR-5** A run cut short by the end of the stream shall be checked
+  as if the octets of its `data` that the stream holds were all of its
+  `data`.
 
 Codes are unsigned integers.
 

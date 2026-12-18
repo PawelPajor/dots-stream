@@ -1,4 +1,4 @@
-// count is 4 but one octet of data follows. The reader takes the
+// count is 5 but one octet of data follows. The reader takes the
 // remaining 4 octets, including end-of-stream, as data and then runs
 // out of stream.
 
@@ -9,8 +9,8 @@
 0x0A,                     // frame-rate: 10 Hz
 
 // frame 1, block layer
-0x02, 0x00, 0x00, 0x04,   // run: position (0,0), count 4
-0x39,                     //   data: 1 block, 0x39, 3 missing
+0x02, 0x00, 0x00, 0x05,   // run: position (0,0), count 5
+0x39,                     //   data: 1 block, 0x39, 4 missing
 0xFE,                     // end-of-blocks
 
 // frame 1, text layer

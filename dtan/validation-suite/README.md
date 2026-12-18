@@ -16,7 +16,10 @@ Complete streams, end to end, are in the
 `reject/` holds the cases a reader shall reject (CNF-2 of
 binary.md, CON-2 of content.md). Each differs from a stream a
 reader shall accept by exactly one defect, so that it violates exactly
-one requirement.
+one requirement. The exception is `major-too-large`, which violates two
+requirements at the same offset to show which one ERR-2 reports.
+`text-cut-short` ends inside a run, to show that the `data` the stream
+holds is still checked (ERR-5).
 
 STR-1 can be violated in countless ways; the cases show the common
 ones. RUN-1 can only be shown by a `count` that runs past the end of

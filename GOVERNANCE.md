@@ -24,10 +24,11 @@ maintainer.
 
 Proposals are made as issues or pull requests in the canonical
 repository. The maintainer accepts or declines each proposal and gives
-the reason on the proposal. A normative change raises `major` or `minor`
-in both documents of the specification of its flavour, as Section 1 of
-[dots/binary.md](dots/binary.md) and [dtan/binary.md](dtan/binary.md)
-require. [CONTRIBUTING.md](CONTRIBUTING.md) describes the process.
+the reason on the proposal. A normative change that changes the format
+raises `major` or `minor` in both documents of the specification of its
+flavour, as Section 1 of [dots/binary.md](dots/binary.md) and
+[dtan/binary.md](dtan/binary.md) require.
+[CONTRIBUTING.md](CONTRIBUTING.md) describes the process.
 
 ## 4. Contributions
 
