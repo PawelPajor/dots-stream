@@ -8,11 +8,11 @@ what goes into the specification is in [GOVERNANCE.md](GOVERNANCE.md).
 - **Normative**: changes the ABNF blocks, the requirements or the
   definitions of the specification. A normative change that changes the
   format, that is, what a stream is, raises `major` or `minor` in both
-  [dots-binary.md](dots-binary.md) and
-  [dots-content.md](dots-content.md). Any other normative change, such
-  as one to the requirements on readers or writers, raises `update` in
-  the documents it touches. Section 1 of dots-binary.md states the
-  rule.
+  `binary.md` and `content.md` of its flavour
+  ([dots](dots/), [dots annotated](dtan/)). Any other normative change,
+  such as one to the requirements on readers or writers, raises
+  `update` in the documents it touches. Section 1 of `binary.md` states
+  the rule.
 - **Editorial**: changes the wording of the specification without
   changing its meaning. It raises `update` in the document it touches.
 - **Other**: the README, the logo, the examples and validation suite
@@ -26,9 +26,8 @@ what goes into the specification is in [GOVERNANCE.md](GOVERNANCE.md).
 2. Make the change on a branch, one change per branch, for example
    `feat/<short-name>`.
 3. In the same branch, raise the version as Section 1 says and add or
-   update the [examples](examples/README.md) and the
-   [validation suite](validation-suite/README.md) streams the change
-   affects.
+   update the examples and the validation suite streams of the flavour
+   that the change affects.
 4. Open a pull request that refers to the issue (`Closes #N`).
 5. The maintainer accepts or declines it and gives the reason on the
    pull request. An accepted pull request is squash-merged into `main`.
@@ -62,14 +61,15 @@ is marked with `!` after the type, or a `BREAKING CHANGE:` footer, and
 raises `major`. While `major` is 0, it raises `minor` instead: before
 1.0.0, a `minor` may be incompatible with the one before it.
 
-The optional scope names the document: `binary` or `content`. For
-example:
+The optional scope names the document: `binary` or `content`. On its
+own it means that document of both flavours; for one flavour, the scope
+starts with its folder: `dots/binary` or `dtan/content`. For example:
 
 ```
 feat(binary): add a flag for looping streams
 feat(binary)!: widen dimensions to two octets per axis
-fix(binary): correct the ABNF of a run
-docs(content): clarify the example in Section 4
+fix(dots/binary): correct the ABNF of a run
+docs(dtan/content): clarify the example in Section 4
 chore: move examples into examples/
 ```
 

@@ -2,8 +2,13 @@
 Dots On Tiny Surfaces
 
 DOTS is a small format for animated pictures: a grid of cells, eight
-dots in each, switching on and off from one frame to the next,
-optionally with annotations on top, as text (UTF-8).
+dots in each, switching on and off from one frame to the next.
+
+It comes in two flavours:
+
+- **dots** (`.dots`): the dots alone.
+- **dots annotated** (`.dtan`): the dots with annotations on top, as
+  text (UTF-8).
 
 ## The idea
 
@@ -30,14 +35,14 @@ grid of dots, a style of its own.
 
 ## Where to look
 
-The details are in the specification, which has two parts:
-[dots-binary.md](dots-binary.md) covers the layout of a stream, and
-[dots-content.md](dots-content.md) covers what it carries and how
-dots and text combine.
+Each flavour has its own specification in two parts: `binary.md`
+covers the layout of a stream, and `content.md` covers what it carries
+and how it is composed.
 
-Two complete example streams are listed [here](examples/README.md).
-Small streams, each illustrating a specific point of the specification,
-make up the [validation suite](validation-suite/README.md).
+| Flavour        | Specification                                        | Streams                                                                                  |
+|----------------|------------------------------------------------------|------------------------------------------------------------------------------------------|
+| dots           | [binary](dots/binary.md), [content](dots/content.md) | [examples](dots/examples/README.md), [validation suite](dots/validation-suite/README.md) |
+| dots annotated | [binary](dtan/binary.md), [content](dtan/content.md) | [examples](dtan/examples/README.md), [validation suite](dtan/validation-suite/README.md) |
 
 Logo can be found [here](logo/README.md).
 

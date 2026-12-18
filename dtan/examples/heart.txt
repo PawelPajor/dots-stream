@@ -1,0 +1,84 @@
+// A heart, 8 by 4 cells, at 5 Hz: frames 2 to 5 redraw parts of it,
+// a highlight crossing it from left to right. The text "animated" covers
+// its bottom row.
+
+// header
+0x64, 0x74, 0x61, 0x6E,   // fourcc "dtan"
+0x00, 0x03, 0x00,         // dtan-version: major 0, minor 3, update 0
+0x01,                     // flags: bit 0 set (contains-text)
+0x08, 0x04,               // dimensions: 8 columns, 4 rows
+0x05,                     // frame-rate: 5 Hz
+
+// frame 1, block layer
+0x02, 0x00, 0x00, 0x08,   // run: position (0,0), count 8
+0x80, 0x30, 0x30, 0x40,   //   data: blocks 1 to 4,
+0x80, 0x30, 0x30, 0x40,   //   blocks 5 to 8
+0x02, 0x00, 0x01, 0x08,   // run: position (0,1), count 8
+0x55, 0x07, 0x00, 0x02,   //   data: blocks 1 to 4,
+0x01, 0x00, 0x00, 0xAA,   //   blocks 5 to 8
+0x02, 0x00, 0x02, 0x08,   // run: position (0,2), count 8
+0x02, 0x24, 0x40, 0x00,   //   data: blocks 1 to 4,
+0x00, 0x80, 0x18, 0x01,   //   blocks 5 to 8
+0x02, 0x02, 0x03, 0x04,   // run: position (2,3), count 4
+0x02, 0x24, 0x18, 0x01,   //   data: 4 blocks
+0xFE,                     // end-of-blocks
+
+// frame 1, text layer
+0x02, 0x00, 0x03, 0x08,   // run: position (0,3), count 8
+0x61, 0x6E, 0x69, 0x6D,   //   data: "anim"
+0x61, 0x74, 0x65, 0x64,   //   data: "ated"
+0xFD,                     // end-of-text
+
+// frame 2, block layer
+0x02, 0x01, 0x00, 0x02,   // run: position (1,0), count 2
+0xB0, 0xB0,               //   data: 2 blocks
+0x02, 0x00, 0x01, 0x03,   // run: position (0,1), count 3
+0xDD, 0x1F, 0x01,         //   data: 3 blocks
+0xFE,                     // end-of-blocks
+
+// frame 2, text layer
+0xFD,                     // end-of-text, no runs
+
+// frame 3, block layer
+0x02, 0x01, 0x00, 0x02,   // run: position (1,0), count 2
+0x30, 0x30,               //   data: 2 blocks
+0x02, 0x00, 0x01, 0x04,   // run: position (0,1), count 4
+0x55, 0x87, 0x98, 0x1B,   //   data: 4 blocks
+0x02, 0x01, 0x02, 0x02,   // run: position (1,2), count 2
+0x2D, 0x41,               //   data: 2 blocks
+0xFE,                     // end-of-blocks
+
+// frame 3, text layer
+0xFD,                     // end-of-text, no runs
+
+// frame 4, block layer
+0x02, 0x05, 0x00, 0x02,   // run: position (5,0), count 2
+0xB0, 0xB0,               //   data: 2 blocks
+0x02, 0x01, 0x01, 0x06,   // run: position (1,1), count 6
+0x07, 0x00, 0x82, 0x99,   //   data: blocks 1 to 4,
+0x19, 0x01,               //   blocks 5 to 6
+0x02, 0x01, 0x02, 0x04,   // run: position (1,2), count 4
+0x24, 0xD8, 0x19, 0x01,   //   data: 4 blocks
+0xFE,                     // end-of-blocks
+
+// frame 4, text layer
+0xFD,                     // end-of-text, no runs
+
+// frame 5, block layer
+0x02, 0x05, 0x00, 0x02,   // run: position (5,0), count 2
+0x30, 0x30,               //   data: 2 blocks
+0x02, 0x03, 0x01, 0x05,   // run: position (3,1), count 5
+0x02, 0x01, 0x80, 0x98,   //   data: blocks 1 to 4,
+0xBB,                     //   block 5
+0x02, 0x02, 0x02, 0x05,   // run: position (2,2), count 5
+0x40, 0x80, 0x98, 0x99,   //   data: blocks 1 to 4,
+0x19,                     //   block 5
+0x02, 0x03, 0x03, 0x02,   // run: position (3,3), count 2
+0x2D, 0x19,               //   data: 2 blocks
+0xFE,                     // end-of-blocks
+
+// frame 5, text layer
+0xFD,                     // end-of-text, no runs
+
+// end
+0xFF                      // end-of-stream

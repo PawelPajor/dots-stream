@@ -1,0 +1,7 @@
+requirements = ["STR-2"]
+
+[header]
+dots-version = "0.3.0"
+columns = 16
+rows = 4
+frame-rate = "10"

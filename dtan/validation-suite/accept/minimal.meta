@@ -1,0 +1,8 @@
+requirements = ["HDR-3", "STR-1"]
+
+[header]
+dtan-version = "0.3.0"
+contains-text = false
+columns = 1
+rows = 1
+frame-rate = "10"

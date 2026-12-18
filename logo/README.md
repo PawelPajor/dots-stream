@@ -44,5 +44,12 @@ Using default monospace font.
 ⣿⠀⢸⡇⠀⣿⠀⢸⡇⠀⢸⡇⠀⢀⡀⠙⣷
 ⣿⣴⠟⠁⠀⠻⣦⡾⠃⠀⢸⡇⠀⠘⢷⣴⠟
 ```
+```
+⣿⠻⣦⡀⠀⣴⠟⢷⡄⠘⢻⡟⠃⢠⡾⠻⣦
+⣿⠀⢸⡇⠀⣿⠀⢸⡇⠀⢸⡇⠀⠘⢷⣄⠀
+⣿⠀⢸⡇⠀⣿⠀⢸⡇⠀⢸⡇⠀⢀⡀⠙⣷
+⣿⣴⠟⠁⠀⠻⣦⡾⠃⠀⢸⡇⠀⠘⢷⣴⠟
+with  annotations
+```
 
 [As a byte stream](./logo.dots)

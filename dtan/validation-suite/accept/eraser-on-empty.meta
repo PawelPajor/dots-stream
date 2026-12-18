@@ -1,0 +1,8 @@
+requirements = ["CMP-3"]
+
+[header]
+dtan-version = "0.3.0"
+contains-text = true
+columns = 16
+rows = 4
+frame-rate = "10"
