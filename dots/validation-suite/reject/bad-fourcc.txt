@@ -4,7 +4,6 @@
 // header
 0x44, 0x4F, 0x54, 0x53,   // fourcc "DOTS": wrong
 0x00, 0x03, 0x00,         // dots-version: major 0, minor 3, update 0
-0x00,                     // flags: 0
 0x10, 0x04,               // dimensions: 16 columns, 4 rows
 0x0A,                     // frame-rate: 10 Hz
 

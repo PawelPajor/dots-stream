@@ -45,7 +45,6 @@ requirements = ["RUN-1", "DEC-1", "PIX-1"]
 
 [header]
 dtan-version = "0.3.0"
-contains-text = false
 columns = 16
 rows = 4
 frame-rate = "10"

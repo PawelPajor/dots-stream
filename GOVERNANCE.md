@@ -16,9 +16,9 @@ the canonical text is the specification.
 ## 2. The maintainer
 
 Pawel Pajor is the maintainer. The maintainer decides what goes
-into the specification, assigns version numbers and defines flag bits.
-Version numbers and flag bits that the canonical specification does not
-define are reserved to the maintainer.
+into the specification and assigns version numbers. Version numbers
+that the canonical specification does not define are reserved to the
+maintainer.
 
 ## 3. Proposing changes
 

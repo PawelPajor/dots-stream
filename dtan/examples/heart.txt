@@ -5,7 +5,6 @@
 // header
 0x64, 0x74, 0x61, 0x6E,   // fourcc "dtan"
 0x00, 0x03, 0x00,         // dtan-version: major 0, minor 3, update 0
-0x01,                     // flags: bit 0 set (contains-text)
 0x08, 0x04,               // dimensions: 8 columns, 4 rows
 0x05,                     // frame-rate: 5 Hz
 

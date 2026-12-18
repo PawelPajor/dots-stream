@@ -4,7 +4,6 @@
 // header
 0x64, 0x74, 0x61, 0x6E,   // fourcc "dtan"
 0x00, 0x03, 0x00,         // dtan-version: major 0, minor 3, update 0
-0x00,                     // flags: bit 0 clear (no contains-text)
 0x80, 0x80, 0x80, 0x80,   // dimensions: 2^32 columns,
 0x10,                     //   octet 5 of columns,
 0x80, 0x80, 0x80, 0x80,   //   2^32 rows,

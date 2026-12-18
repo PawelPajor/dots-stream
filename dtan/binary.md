@@ -49,9 +49,6 @@ it touches. The `update` numbers of the two documents are independent.
 - **Frame**, **block layer**, **text layer**: the parts of a stream
   matched by the rules `frame`, `block-layer` and `text-layer` of
   Section 3.
-- **Bit `n` of `flags`**: bit `n` of the value of `flags` as defined by
-  INT-1, bit 0 being the least significant. **`contains-text`**: bit 0
-  of `flags`.
 - **`MAX_VALUE`**: the largest value this document allows, `2^64 - 1`.
 
 ## 3. Stream
@@ -116,10 +113,9 @@ y           = leb128
 ## 5. Header
 
 ```
-header       = fourcc dtan-version flags dimensions frame-rate
+header       = fourcc dtan-version dimensions frame-rate
 fourcc       = %x64.74.61.6E
 dtan-version = version
-flags        = leb128
 dimensions   = coordinates
 frame-rate   = leb128
 ```
@@ -130,13 +126,7 @@ frame-rate   = leb128
   field of `dtan-version`, and shall not reject a well-formed stream
   because of it.
 - **HDR-3** In `dimensions`, `x` and `y` shall each be at least 1.
-- **HDR-6** In `dimensions`, `x * y` shall be at most `MAX_VALUE`.
-
-### 5.1. Flags
-
-- **HDR-4** Bits 1 and above of `flags` shall be 0.
-- **HDR-5** If `contains-text` is 0, the `text-layer` of every frame
-  shall contain no runs.
+- **HDR-4** In `dimensions`, `x * y` shall be at most `MAX_VALUE`.
 
 ## 6. Run
 
@@ -182,12 +172,11 @@ Table 1: codes.
 | `OK`                  | 0     | the stream is well-formed                                    |
 | `UNSUPPORTED_VERSION` | 1     | `dtan-version` is not one this document specifies            |
 | `INVALID_VALUE`       | 2     | a field matches the grammar but its value is not allowed     |
-| `UNEXPECTED_TEXT`     | 3     | a run in the text layer while `contains-text` is 0           |
-| `OUTSIDE_GRID`        | 4     | a position, or decoded content, falls outside the grid       |
-| `TRUNCATED`           | 5     | the stream ends before `end-of-stream`                       |
-| `MALFORMED`           | 6     | an octet that does not match the grammar                     |
-| `TOO_LARGE`           | 7     | a value, read or computed, is above `MAX_VALUE`              |
-| `INVALID_TEXT`        | 8     | `data` in the text layer that is not well-formed UTF-8       |
+| `OUTSIDE_GRID`        | 3     | a position, or decoded content, falls outside the grid       |
+| `TRUNCATED`           | 4     | the stream ends before `end-of-stream`                       |
+| `MALFORMED`           | 5     | an octet that does not match the grammar                     |
+| `TOO_LARGE`           | 6     | a value, read or computed, is above `MAX_VALUE`              |
+| `INVALID_TEXT`        | 7     | `data` in the text layer that is not well-formed UTF-8       |
 
 Table 2: the code and offset of each stream requirement of this
 document.
@@ -199,9 +188,7 @@ document.
 | INT-2                                             | `TOO_LARGE`           | the `leb128`                                               |
 | HDR-1                                             | `UNSUPPORTED_VERSION` | `major`, or `minor` if `major` is 0                        |
 | HDR-3                                             | `INVALID_VALUE`       | `x`, or `y` if `x` is at least 1                           |
-| HDR-6                                             | `TOO_LARGE`           | `y`                                                        |
-| HDR-4                                             | `INVALID_VALUE`       | `flags`                                                    |
-| HDR-5                                             | `UNEXPECTED_TEXT`     | the run                                                    |
+| HDR-4                                             | `TOO_LARGE`           | `y`                                                        |
 | RUN-1                                             | `TRUNCATED`           | the end of the stream                                      |
 | RUN-2                                             | `OUTSIDE_GRID`        | `x`, or `y` if `x < columns`                               |
 

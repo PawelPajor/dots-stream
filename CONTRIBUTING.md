@@ -21,8 +21,8 @@ what goes into the specification is in [GOVERNANCE.md](GOVERNANCE.md).
 ## 2. Proposing a normative change
 
 1. Open an issue that states the problem and the proposed change: the
-   sections and requirement IDs it touches, any flag bit or version it
-   needs, and whether existing streams stay valid.
+   sections and requirement IDs it touches, any version it needs, and
+   whether existing streams stay valid.
 2. Make the change on a branch, one change per branch, for example
    `feat/<short-name>`.
 3. In the same branch, raise the version as Section 1 says and add or
@@ -66,7 +66,7 @@ own it means that document of both flavours; for one flavour, the scope
 starts with its folder: `dots/binary` or `dtan/content`. For example:
 
 ```
-feat(binary): add a flag for looping streams
+feat(binary): add a token for looping streams
 feat(binary)!: widen dimensions to two octets per axis
 fix(dots/binary): correct the ABNF of a run
 docs(dtan/content): clarify the example in Section 4

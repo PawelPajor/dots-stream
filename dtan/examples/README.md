@@ -6,11 +6,11 @@ like ([binary.md](../binary.md),
 requirements, accepted or rejected, are in the
 [validation suite](../validation-suite/README.md).
 
-| Example                                                       | Shows                                                                                        |
-|---------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| [full](full.txt) ([.dtan](full.dtan))                         | Blocks and text: block and text runs, a held frame, zero blocks and erasers, and a `clear`.  |
-| [full-no-text](full-no-text.txt) ([.dtan](full-no-text.dtan)) | Blocks only: the full stream with the `contains-text` flag clear and every text layer empty. |
-| [heart](heart.txt) ([.dtan](heart.dtan))                      | An animation with text: a heart, with "animated" on its bottom row.                          |
+| Example                                                       | Shows                                                                                       |
+|---------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| [full](full.txt) ([.dtan](full.dtan))                         | Blocks and text: block and text runs, a held frame, zero blocks and erasers, and a `clear`. |
+| [full-no-text](full-no-text.txt) ([.dtan](full-no-text.dtan)) | Blocks only: the full stream with every text layer empty.                                   |
+| [heart](heart.txt) ([.dtan](heart.dtan))                      | An animation with text: a heart, with "animated" on its bottom row.                         |
 
 ## Listings
 

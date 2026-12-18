@@ -109,10 +109,9 @@ y           = leb128
 ## 5. Header
 
 ```
-header       = fourcc dots-version flags dimensions frame-rate
+header       = fourcc dots-version dimensions frame-rate
 fourcc       = %x64.6F.74.73
 dots-version = version
-flags        = leb128
 dimensions   = coordinates
 frame-rate   = leb128
 ```
@@ -124,7 +123,6 @@ frame-rate   = leb128
   because of it.
 - **HDR-3** In `dimensions`, `x` and `y` shall each be at least 1.
 - **HDR-4** In `dimensions`, `x * y` shall be at most `MAX_VALUE`.
-- **HDR-5** The value of `flags` shall be 0.
 
 ## 6. Run
 
@@ -186,7 +184,6 @@ document.
 | HDR-1                                             | `UNSUPPORTED_VERSION` | `major`, or `minor` if `major` is 0                        |
 | HDR-3                                             | `INVALID_VALUE`       | `x`, or `y` if `x` is at least 1                           |
 | HDR-4                                             | `TOO_LARGE`           | `y`                                                        |
-| HDR-5                                             | `INVALID_VALUE`       | `flags`                                                    |
 | RUN-1                                             | `TRUNCATED`           | the end of the stream                                      |
 | RUN-2                                             | `OUTSIDE_GRID`        | `x`, or `y` if `x < columns`                               |
 
